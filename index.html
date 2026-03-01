@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Ganhos e Custos</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Calculadora de Corrida</h1>
+      <p class="subtitle">Informe os dados para separar custos e lucro.</p>
+
+      <form id="calc-form" class="card">
+        <label>
+          KM rodados
+          <input type="number" id="km" step="0.01" min="0" required />
+        </label>
+
+        <label>
+          Consumo (km/L)
+          <input type="number" id="consumo" step="0.01" min="0.01" required />
+        </label>
+
+        <label>
+          Preço do combustível (R$/L)
+          <input type="number" id="preco" step="0.01" min="0" required />
+        </label>
+
+        <label>
+          Quanto ganhei (R$)
+          <input type="number" id="ganho" step="0.01" required />
+        </label>
+
+        <button type="submit">Calcular</button>
+      </form>
+
+      <section id="resultado" class="card hidden" aria-live="polite">
+        <h2>Resultado</h2>
+        <ul>
+          <li>Gasto com combustível: <strong id="gastoCombustivel"></strong></li>
+          <li>Reserva para o carro (R$ 0,70/km): <strong id="reservaCarro"></strong></li>
+          <li>• Manutenção (R$ 0,35/km): <strong id="manutencao"></strong></li>
+          <li>• Imprevistos (R$ 0,25/km): <strong id="imprevistos"></strong></li>
+          <li>• Quitação (R$ 0,10/km): <strong id="quitacao"></strong></li>
+          <li>Lucro após custos: <strong id="lucro"></strong></li>
+          <li>90% do lucro para o ajudante: <strong id="ajudante"></strong></li>
+          <li>10% do lucro para você: <strong id="voce"></strong></li>
+        </ul>
+        <p class="obs" id="obs"></p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
